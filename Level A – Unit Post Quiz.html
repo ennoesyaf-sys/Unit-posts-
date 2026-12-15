@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Level A – Unit Post Quiz</title>
+<meta name="claude:search" content="Interactive English quiz for Level A review lessons. Students type a name, tap answers on WH-words, It is / They are, colour meanings, true or false and family types, get instant feedback, and see a scoreboard with names and scores. Looks like a friendly classroom worksheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@600;700&display=swap">
+<style>
+:root{--bg:#fdfaf4;--card:#fff;--ink:#2b3a67;--coral:#f2735b;--line:#efe3d3;--ok:#dff3e8;--okb:#2e9d6b;--bad:#fbe0e0;--badb:#d64545;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c2340;--card:#273058;--ink:#f3eee4;--line:#3a4574;--ok:#1f4a3a;--bad:#5a2a33}}
+:root[data-theme="dark"]{--bg:#1c2340;--card:#273058;--ink:#f3eee4;--line:#3a4574;--ok:#1f4a3a;--bad:#5a2a33}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-weight:600;font-size:18px;padding-bottom:130px}
+main{max-width:820px;margin:0 auto;padding:20px 16px}
+h1,h2,th{font-family:'Poppins',system-ui,sans-serif}
+h1{font-size:28px;margin:8px 0 4px}h2{font-size:20px;margin:24px 0 10px;color:var(--coral)}
+.who{display:flex;gap:8px;margin:12px 0}
+input{flex:1;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px}
+.go{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{flex:1;font-weight:700}.tabs .on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.q{background:var(--card);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 0 var(--line)}
+.q p{margin:0 0 10px}.opts{display:flex;gap:8px;flex-wrap:wrap}.opts button{flex:1 1 140px;text-align:left}
+.opts .ok{background:var(--ok);border-color:var(--okb)}.opts .no{background:var(--bad);border-color:var(--badb)}
+.score{position:sticky;top:0;background:var(--coral);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;z-index:2}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th{background:var(--ink);color:var(--bg);text-align:left;padding:10px;font-size:15px}td{padding:10px;border-bottom:1px solid var(--line)}
+.wave{position:fixed;left:0;right:0;bottom:0;height:90px;pointer-events:none}
+.wave svg{width:100%;height:100%;display:block}
+.tip{font-size:15px;opacity:.8}
+</style></head><body><main><h1>Level A · Unit Post Quiz</h1>
+<div class="who"><input id="nm" placeholder="Type your name" maxlength="30"><button class="go" id="st">Start</button></div>
+<p class="tip" id="tip"></p><div class="tabs" id="tabs"></div><div id="app"></div></main>
+<div class="wave"><svg aria-label="decorative wave" viewBox="0 0 1920 110" preserveAspectRatio="none"><path d="M0 60C320 10 640 110 960 60S1600 110 1920 60V110H0Z" fill="#f2735b"/><path d="M0 85C320 45 640 120 960 85S1600 120 1920 85V110H0Z" fill="#2b3a67" opacity=".85"/></svg></div>
+<script>
+const mc=(t,o,a)=>[t,o,o.indexOf(a)],tf=(t,a)=>[t,["True","False"],a?0:1],yn=(t,a)=>[t,["Yes","No"],a?0:1];
+const M=["Love, anger, good luck in China","Energy, creativity, health","Sunshine, happiness, sometimes danger","Royalty, imagination, wealth","Growth, jealousy, new beginnings"];
+const col=(c,i)=>mc(c,[M[i],M[(i+1)%5],M[(i+2)%5]],M[i]);
+const IT=["It is","They are"];
+const SEC=[
+{t:"Post 1",sets:[
+{h:"WH-words: choose the missing word",qs:[mc("___ do you think people should recycle?",["Why","Where","Who"],"Why"),mc("___ is your favourite hobby?",["What","When","Why"],"What"),mc("___ do you usually wake up?",["Who","When","Where"],"When"),mc("___ do you usually spend your vacation?",["Where","What","Why"],"Where"),mc("___ is your best friend?",["When","Who","Why"],"Who")]},
+{h:"It is or They are?",qs:[mc("___ raining outside right now.",IT,"It is"),mc("___ my students in the library.",IT,"They are"),mc("___ a beautiful day.",IT,"It is"),mc("___ going to be a great day!",IT,"It is"),mc("___ my lovely pets.",IT,"They are")]},
+{h:"Quick check",qs:[yn("Do we wear socks on our hands?",0),yn("Is “They is my friends.” correct?",0),yn("Can we describe clothes with colours and adjectives?",1)]}]},
+{t:"Post 2",sets:[
+{h:"What does each colour mean?",qs:[col("Red",0),col("Orange",1),col("Yellow",2),col("Purple",3),col("Green",4)]},
+{h:"True or false?",qs:[tf("Red only symbolises danger and anger.",0),tf("Purple was expensive because it came from snails.",1),tf("Yellow is always a happy and positive colour.",0),tf("Green can represent both growth and jealousy.",1),tf("Orange is connected to health because of the fruit.",1)]},
+{h:"Quick check",qs:[yn("Do different cultures give the same colour different meanings?",1),yn("Does red always mean danger?",0),yn("Is purple linked to royalty in history?",1)]}]},
+{t:"Post 3",sets:[
+{h:"Fill in the blank",qs:[mc("A nuclear family has two parents, and ___.",["their children","their cousins","their friends"],"their children"),mc("They do things together, like ___ and going to church.",["eating dinner","sleeping all day","driving a bus"],"eating dinner"),mc("Children can join classes like ___ or other classes.",["dance, music","cooking, farming","fishing, sailing"],"dance, music"),mc("When parents are loving and ___, children are happier.",["supportive","angry","lazy"],"supportive"),mc("It might be ___ to stay in touch with other relatives.",["hard","easy","funny"],"hard"),mc("Mothers can get tired if they need to ___ of everyone.",["take care","take off","take part"],"take care")]},
+{h:"True or false?",qs:[tf("An extended family is made up of two parents and their children.",0),tf("Extended families have more than one adult.",1),tf("Extended families are common in Asia.",1),tf("Children have more role models in an extended family.",1),tf("Everyone feels responsible in an extended family.",0)]},
+{h:"Quick check",qs:[yn("Does a nuclear family include grandparents and aunts?",0),yn("Can an extended family have more than two generations?",1),yn("Do all families have the same structure?",0)]}]}];
+let B={},name="",ans={},tab=0;
+try{B=JSON.parse(localStorage.getItem("board")||"{}")}catch(e){}
+const persist=()=>{try{localStorage.setItem("board",JSON.stringify(B))}catch(e){}};
+const cnt=s=>s.sets.reduce((a,x)=>a+x.qs.length,0);
+const sc=i=>{let c=0;SEC[i].sets.forEach((s,j)=>s.qs.forEach((q,k)=>{if(ans[i+"-"+j+"-"+k]===q[2])c++}));return c};
+const $=id=>document.getElementById(id);let clr=0;
+function render(){
+$("tip").textContent=name?"Playing as "+name+". Your scores are saved on the scoreboard.":"Type a name and tap Start to save your scores.";
+$("tabs").innerHTML=SEC.map((s,i)=>`<button class="${tab==i?"on":""}" data-t="${i}">${s.t}</button>`).join("")+`<button class="${tab==3?"on":""}" data-t="3">Scoreboard</button>`;
+if(tab==3){const rows=Object.entries(B).map(([n,v])=>[n,v,(v.s0||0)+(v.s1||0)+(v.s2||0)]).sort((a,b)=>b[2]-a[2]);
+const f=x=>x===undefined?"–":x;
+$("app").innerHTML=`<h2>Scoreboard</h2><table><tr><th>Name</th>${SEC.map(s=>`<th>${s.t} /${cnt(s)}</th>`).join("")}<th>Total</th></tr>${rows.map(r=>`<tr><td>${r[0].replace(/[<>&]/g,"")}</td><td>${f(r[1].s0)}</td><td>${f(r[1].s1)}</td><td>${f(r[1].s2)}</td><td><b>${r[2]}</b></td></tr>`).join("")||'<tr><td colspan="5">No scores yet.</td></tr>'}</table><p><button id="cl">${clr?"Tap again to clear all":"Clear scoreboard"}</button></p>`;return}
+const s=SEC[tab];
+$("app").innerHTML=`<div class="score"><span>${s.t} score</span><span>${sc(tab)} / ${cnt(s)}</span></div>`+s.sets.map((x,j)=>`<h2>${x.h}</h2>`+x.qs.map((q,k)=>{const key=tab+"-"+j+"-"+k,a=ans[key],n=q[1].length,ord=q[1].map((_,i)=>(i+k)%n);
+return `<div class="q"><p>${k+1}. ${q[0]}</p><div class="opts">${ord.map(i=>`<button data-k="${key}" data-o="${i}" class="${a===undefined?"":i===q[2]?"ok":i===a?"no":""}">${q[1][i]}</button>`).join("")}</div></div>`}).join("")).join("")+`<p><button id="rt">Try this part again</button></p>`}
+function keep(f){const y=scrollY;f();render();scrollTo(0,y)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.id=="st")keep(()=>{name=$("nm").value.trim();ans={};if(name&&!B[name]){B[name]={};persist()}});
+else if(b.dataset.t)keep(()=>{tab=+b.dataset.t;clr=0});
+else if(b.dataset.k){const k=b.dataset.k;if(ans[k]===undefined)keep(()=>{ans[k]=+b.dataset.o;if(name){B[name]=B[name]||{};B[name]["s"+tab]=sc(tab);persist()}})}
+else if(b.id=="rt")keep(()=>{Object.keys(ans).forEach(k=>{if(k[0]==tab)delete ans[k]})});
+else if(b.id=="cl")keep(()=>{if(clr){B={};persist();clr=0}else clr=1})});
+render();
+</script></body></html>
